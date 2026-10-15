@@ -1,0 +1,170 @@
+{
+  "series": "house_3001",
+  "label": "升级版大型古代农庄",
+  "family": "manor",
+  "plot": {
+    "cols": 3,
+    "rows": 3,
+    "cell": 8,
+    "unit": "8×8"
+  },
+  "slots": [
+    {
+      "id": "TL",
+      "col": 0,
+      "row": 0,
+      "label": "西北"
+    },
+    {
+      "id": "TC",
+      "col": 1,
+      "row": 0,
+      "label": "正北"
+    },
+    {
+      "id": "TR",
+      "col": 2,
+      "row": 0,
+      "label": "东北"
+    },
+    {
+      "id": "ML",
+      "col": 0,
+      "row": 1,
+      "label": "正西"
+    },
+    {
+      "id": "C",
+      "col": 1,
+      "row": 1,
+      "label": "正中"
+    },
+    {
+      "id": "MR",
+      "col": 2,
+      "row": 1,
+      "label": "正东"
+    },
+    {
+      "id": "BL",
+      "col": 0,
+      "row": 2,
+      "label": "西南"
+    },
+    {
+      "id": "BC",
+      "col": 1,
+      "row": 2,
+      "label": "正南"
+    },
+    {
+      "id": "BR",
+      "col": 2,
+      "row": 2,
+      "label": "东南"
+    }
+  ],
+  "typeAliases": {
+    "room_large": "room"
+  },
+  "unitKinds": {
+    "room2": {
+      "base": "room",
+      "match": "(^|_)room_2_",
+      "priority": 20,
+      "badge": "2层"
+    },
+    "room3": {
+      "base": "room",
+      "match": "(^|_)room_3_",
+      "priority": 21,
+      "badge": "3层"
+    },
+    "yard2": {
+      "base": "yard",
+      "match": "(^|_)yard_2_",
+      "priority": 20,
+      "badge": "大庭院"
+    },
+    "room": {
+      "base": "room",
+      "match": "(^|_)room_",
+      "priority": 10
+    },
+    "yard": {
+      "base": "yard",
+      "match": "(^|_)yard_|^yard",
+      "priority": 10
+    },
+    "door": {
+      "base": "door",
+      "match": "(^|_)door_|^door",
+      "priority": 10
+    }
+  },
+  "constraints": [
+    {
+      "type": "roomCountRange",
+      "min": 3,
+      "reason": "️ 规则违背：house_30 系列宏大庄园至少需要 3 个屋单元（当前仅 {roomCount} 间），不合大型庄院规制！"
+    },
+    {
+      "type": "slotBase",
+      "slot": "C",
+      "base": "yard",
+      "reason": "️ 规则违背：九宫格正中心格位 [C] 必须为庭院（yard_1），不可摆放居室！中心庭院为全庄通气合抱核心。"
+    },
+    {
+      "type": "minAdjacentRoomPairs",
+      "value": 1,
+      "reason": "️ 规则违背：所有屋单元均孤立分散，必须至少有 2 个屋单元在上下或左右正交相连，形成合抱房翼！"
+    }
+  ],
+  "merges": [
+    {
+      "id": "yard_block_2x2",
+      "kind": "blockAllKind",
+      "match": "yard",
+      "block": {
+        "cols": 2,
+        "rows": 2
+      },
+      "max": 1,
+      "produce": {
+        "kind": "yard2",
+        "label": "2×2 豪华大庭院选配",
+        "note": "四院合一时生效",
+        "selectable": true,
+        "default": "house_3001_yard_2_pond_garden"
+      },
+      "desc": "（{blockLabel}象限 [{blockSlots}] 4 格皆院，已自动合并为 {size}m 豪华大庭院：{unitName}）",
+      "log": "四格院落合并契约生效：{blockLabel}象限 [{blockSlots}] 4 格全部为庭院，已自动合并为 {size}m 豪华大庭院（{unitName}）！"
+    }
+  ],
+  "fullRoomMerge": null,
+  "descs": {
+    "default": "合法大型古代农庄格局（{roomCount} 房 / {yardCount} 院，含 {room2Count} 栋双层阁、{room3Count} 栋三层观月楼）{mergeDesc}。"
+  },
+  "defaults": {
+    "slots": {
+      "TL": "house_3001_room_3_tower",
+      "TC": "house_3001_room_2_loft",
+      "TR": "house_3001_room_1_main",
+      "ML": "house_3001_room_1_wing",
+      "C": "house_3001_yard_1_garden",
+      "MR": "house_3001_yard_1_tea_garden",
+      "BL": "house_3001_yard_1_theatre",
+      "BC": "house_3001_yard_1_martial",
+      "BR": "house_3001_yard_1_wild"
+    },
+    "door": "house_3001_door_1_carved_lantern"
+  },
+  "hints": {
+    "gridTitle": "九个单元自由选配 (3×3 九宫格 24×24m)",
+    "gridSubtitle": "每个 8×8 格，正中 (C) 只能为庭院",
+    "plotText": "24x24",
+    "plotName": "24×24",
+    "assembleLabel": "正在并行装配 24x24 升级版大型古代农庄",
+    "icon": ""
+  }
+}

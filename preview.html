@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乡野古朴农舍 Low Poly 组合模型检视与工坊 (16x16)</title>
+  <style>
+    :root {
+      --bg-dark: #100e14;
+      --panel-bg: rgba(21, 18, 27, 0.96);
+      --panel-border: #352e40;
+      --text-main: #f1ecf5;
+      --text-muted: #9e93a7;
+      --accent: #815c94;
+      --accent-hover: #9872ad;
+      --tag-room: #9960ad;
+      --tag-yard: #54875e;
+      --tag-door: #7d648c;
+      --danger: #cf4f4f;
+      --success: #3ab070;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    #canvas-container {
+      flex: 1;
+      height: 100%;
+      position: relative;
+    }
+
+    #sidebar {
+      width: 440px;
+      height: 100%;
+      background: var(--panel-bg);
+      border-left: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+    }
+
+    .header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--panel-border);
+      background: rgba(0,0,0,0.2);
+    }
+    .header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--panel-border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      background: rgba(212, 163, 89, 0.08);
+      font-weight: 600;
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: none;
+    }
+    .tab-content.active { display: block; }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin: 14px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .model-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .model-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .model-btn:hover {
+      background: rgba(212, 163, 89, 0.15);
+      border-color: var(--accent);
+    }
+    .model-btn.active {
+      background: rgba(212, 163, 89, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .model-btn .tag {
+      font-size: 0.68rem;
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 2px;
+      align-self: flex-start;
+      margin-bottom: 2px;
+    }
+    .tag-room { background: var(--tag-room); color: #fff; }
+    .tag-yard { background: var(--tag-yard); color: #fff; }
+    .tag-door { background: var(--tag-door); color: #fff; }
+    .tag-sample { background: #8e44ad; color: #fff; }
+
+    /* 组合工作坊 2x2 网格控制 */
+    .grid-workshop {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .grid-slot {
+      background: rgba(0,0,0,0.3);
+      border: 1px dashed var(--panel-border);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .grid-slot.is-room {
+      border-color: var(--tag-room);
+      border-style: solid;
+      background: rgba(200, 131, 70, 0.08);
+    }
+    .grid-slot.is-yard {
+      border-color: var(--tag-yard);
+      border-style: solid;
+      background: rgba(92, 138, 62, 0.08);
+    }
+    .slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .select-input {
+      width: 100%;
+      background: #2a2520;
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .badge-status {
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .badge-valid {
+      background: rgba(39, 174, 96, 0.15);
+      border: 1px solid var(--success);
+      color: #4cd964;
+    }
+    .badge-invalid {
+      background: rgba(231, 76, 60, 0.15);
+      border: 1px solid var(--danger);
+      color: #ff6b6b;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      color: #1a1714;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .action-btn:hover { background: var(--accent-hover); }
+
+    .prop-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.06);
+    }
+    .prop-row:last-child { border-bottom: none; }
+    .prop-name { color: var(--text-muted); }
+    .prop-val { font-family: monospace; color: var(--accent); }
+
+    /* 浮动工具栏 */
+    .viewport-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      z-index: 5;
+    }
+    .btn-toggle {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 4px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.76rem;
+    }
+    .btn-toggle:hover { background: rgba(255,255,255,0.15); }
+    .btn-toggle.active { background: var(--accent); color: #1a1714; font-weight: 600; }
+
+    #loading-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: none;
+      z-index: 20;
+    }
+  </style>
+
+  <!-- 加载 Three.js 核心库与扩展组件 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https:// cdnjs.cloudflare.com/ajax
+        "three/addons/": "https:// unpkg.com/three@0.186.0/e
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container">
+    <div class="viewport-overlay">
+      <span>16x16 坐标格网: 1单元 = 8x8</span>
+      <button id="btn-wireframe" class="btn-toggle">网格线框 (Off)</button>
+      <button id="btn-reset-cam" class="btn-toggle">重置视角</button>
+    </div>
+    <div id="loading-indicator">模型加载中...</div>
+  </div>
+
+  <div id="sidebar">
+    <div class="header">
+      <h1> 古代农舍 Low Poly 组合套件</h1>
+      <p>16x16 规格 | 4x(8x8单元) 模块拼合 | 木土结构无砖瓦</p>
+    </div>
+
+    <!-- file:// 协议友好提示条 (仅在直接双击打开时显示) -->
+    <div id="file-protocol-banner" style="display:none; background:rgba(212,163,89,0.15); border-bottom:1px solid var(--accent); padding:10px 16px; font-size:0.78rem; line-height:1.45; color:#ffeaa7;">
+       <b>直接双击打开提示：</b>浏览器禁止了网页自动读取本地硬盘文件。<br/>
+       <b>推荐：</b>双击文件夹中的 <code>启动预览.bat</code> 一键畅快预览！<br/>
+       <b>或：</b>直接把 <code>models/glb</code> 里的任意 <code>.glb</code> 文件拖进本窗口，或点击下方按钮打开：
+      <div style="margin-top:6px;">
+        <input type="file" id="local-file-input" accept=".glb" style="display:none;" />
+        <button id="btn-pick-file" class="btn-toggle" style="background:var(--accent); color:#1a1714; font-weight:600; padding:4px 10px;"> 选择本地 .glb 模型文件直接查看</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-single">单体模型检视</button>
+      <button class="tab-btn" data-tab="tab-assembly">16x16 组合工坊</button>
+      <button class="tab-btn" data-tab="tab-samples">典型预设范例</button>
+    </div>
+
+    <!-- 选项卡 1: 单体模型检视 -->
+    <div id="tab-single" class="tab-content active">
+      <div class="section-title">房单元 (8x8格, 木/土结构, 窗棂)</div>
+      <div class="model-selector" id="list-rooms"></div>
+
+      <div class="section-title">院单元 (8x8格, 8种农庄功能)</div>
+      <div class="model-selector" id="list-yards"></div>
+
+      <div class="section-title">门单元 (柴门/木门/门闩/门帘)</div>
+      <div class="model-selector" id="list-doors"></div>
+
+      <div class="section-title">当前模型属性</div>
+      <div class="card" id="model-details">
+        <div class="prop-row"><span class="prop-name">模型标识:</span><span class="prop-val" id="d-id">-</span></div>
+        <div class="prop-row"><span class="prop-name">中文名称:</span><span class="prop-val" id="d-name">-</span></div>
+        <div class="prop-row"><span class="prop-name">占地尺寸:</span><span class="prop-val" id="d-size">-</span></div>
+        <div class="prop-row"><span class="prop-name">三角面数:</span><span class="prop-val" id="d-tris">-</span></div>
+        <div class="prop-row"><span class="prop-name">顶点总数:</span><span class="prop-val" id="d-verts">-</span></div>
+        <p id="d-desc" style="font-size:0.8rem; color:var(--text-muted); margin-top:8px; line-height:1.4;">-</p>
+      </div>
+    </div>
+
+    <!-- 选项卡 2: 16x16 组合工坊 -->
+    <div id="tab-assembly" class="tab-content">
+      <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.4;">
+        小屋占 16x16 格，由 4 个 8x8 单元构成。<b>至少 1 格是房</b>，且<b>房单元只能上下左右相连，不可纯对角线</b>！
+      </p>
+
+      <div class="section-title">2x2 单元布局选择</div>
+      <div class="grid-workshop">
+        <!-- TL 西北 -->
+        <div class="grid-slot" id="slot-box-TL">
+          <div class="slot-header">
+            <span>西北 (TL)</span>
+            <span class="slot-badge">房</span>
+          </div>
+          <select class="select-input" id="sel-TL"></select>
+        </div>
+        <!-- TR 东北 -->
+        <div class="grid-slot" id="slot-box-TR">
+          <div class="slot-header">
+            <span>东北 (TR)</span>
+            <span class="slot-badge">院</span>
+          </div>
+          <select class="select-input" id="sel-TR"></select>
+        </div>
+        <!-- BL 西南 -->
+        <div class="grid-slot" id="slot-box-BL">
+          <div class="slot-header">
+            <span>西南 (BL)</span>
+            <span class="slot-badge">院</span>
+          </div>
+          <select class="select-input" id="sel-BL"></select>
+        </div>
+        <!-- BR 东南 -->
+        <div class="grid-slot" id="slot-box-BR">
+          <div class="slot-header">
+            <span>东南 (BR)</span>
+            <span class="slot-badge">院</span>
+          </div>
+          <select class="select-input" id="sel-BR"></select>
+        </div>
+      </div>
+
+      <div class="section-title">院门/入户门配置</div>
+      <select class="select-input" id="sel-door"></select>
+
+      <div id="validation-badge" class="badge-status badge-valid">
+        <span> 校验通过：合法农舍格局</span>
+      </div>
+
+      <button id="btn-apply-custom" class="action-btn">构建并查看此组合 (16x16)</button>
+      <button id="btn-randomize" class="action-btn" style="background:#4a3e33; color:var(--text-main); margin-top:6px;"> 随机生成一套合法农舍</button>
+    </div>
+
+    <!-- 选项卡 3: 预设组合范例 -->
+    <div id="tab-samples" class="tab-content">
+      <div class="section-title">4 组 16x16 典型组合范例</div>
+      <div class="model-selector" id="list-samples" style="grid-template-columns: 1fr;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // 1. 初始化场景与渲染器
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x161311);
+    scene.fog = new THREE.FogExp2(0x161311, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 200);
+    camera.position.set(16, 16, 20);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02;
+    controls.target.set(0, 1.5, 0);
+
+    // 灯光
+    const ambientLight = new THREE.AmbientLight(0xfff3e3, 1.2);
+    scene.add(ambientLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffeed6, 2.0);
+    sunLight.position.set(18, 26, 14);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0xa6c4e0, 0.6);
+    fillLight.position.set(-15, 12, -15);
+    scene.add(fillLight);
+
+    // 地面格网系统 (辅助观察 16x16 与 8x8
+    const gridHelper = new THREE.GridHelper(16, 16, 0xd4a359, 0x3d3328);
+    gridHelper.position.y = -0.01;
+    scene.add(gridHelper);
+
+    // 2. 加载清单数据
+    let manifest = null;
+    let currentModelGroup = new THREE.Group();
+    scene.add(currentModelGroup);
+    let wireframeMode = false;
+
+    const gltfLoader = new GLTFLoader();
+    const loadingElem = document.getElementById('loading-indicator');
+
+    function setLoading(show, text = '模型加载中...') {
+      loadingElem.textContent = text;
+      loadingElem.style.display = show ? 'block' : 'none';
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./manifest.json');
+        manifest = await res.json();
+      } catch (err) {
+        console.warn('读取本地 manifest.json 失败，使用内置清单数据:', err);
+        manifest = {
+          units: {
+            room_main: { nameZh: '正房(主屋)', type: 'room', size: [8,8], desc: '宽敞堂屋，四面出檐厚茅草顶，木棂方窗与向阳门洞' },
+            room_wing: { nameZh: '厢房(侧卧)', type: 'room', size: [8,8], desc: '温馨起居侧房，内设土炕草席与撑竿挑窗' },
+            room_kitchen: { nameZh: '灶房(厨房)', type: 'room', size: [8,8], desc: '双眼土灶、黑色铁锅、穿顶土烟囱、柴堆与大水缸' },
+            room_storage: { nameZh: '库房(杂物间)', type: 'room', size: [8,8], desc: '防潮地台、储粮大陶瓮、高窗与檐下吊挂干玉米辣椒' },
+            room_corridor: { nameZh: '茶室(雅房)', type: 'room', size: [8,8], desc: '古朴清雅封闭茶舍，四壁夯土、储茶大陶瓮、竹编晾茶架与悬挂茶幌' },
+            yard_wild: { nameZh: '荒院', type: 'yard', size: [8,8], desc: '野草丛生，残破石碾、废旧老车轮、枯桩断木与倒伏破罐' },
+            yard_poultry: { nameZh: '禽类窝', type: 'yard', size: [8,8], desc: '高脚竹木鸡舍带爬坡木道、长食槽、水钵、鸡栖架与草窝' },
+            yard_pigsty: { nameZh: '猪圈', type: 'yard', size: [8,8], desc: '低矮粗石围栏、泥洼水坑、遮雨草棚、整木食槽与铁草叉（无生灵模型）' },
+            yard_cattleshed: { nameZh: '牛棚', type: 'yard', size: [8,8], desc: '四柱高大斜草棚、大型木料草架、青石水槽与拴牛桩' },
+            yard_veggie: { nameZh: '菜园', type: 'yard', size: [8,8], desc: '高起田垄，大白菜、绿缨水萝卜、人字形豆角爬藤架与水桶' },
+            yard_herb: { nameZh: '药草园', type: 'yard', size: [8,8], desc: '木框畦圃，人参红果、紫草药花、双层晾药架与石药臼' },
+            yard_garden: { nameZh: '花园', type: 'yard', size: [8,8], desc: '卵石曲池，秋菊山花，青石假山立石，石桌圆凳与翠竹' },
+            yard_doghouse: { nameZh: '狗舍', type: 'yard', size: [8,8], desc: '小茅草顶木狗屋、草卧垫、小食盆带骨头与系绳木桩' },
+            door_wicker: { nameZh: '柴门', type: 'door', size: [2.2,2.4,0.6], desc: '粗木门框，细枝柴条与杂藤穿编而成，纯朴自然' },
+            door_wooden: { nameZh: '木门', type: 'door', size: [2.2,2.4,0.6], desc: '厚实木板双开门扇，门框门楣门槛齐全，带铸铁门环，严密不漏风' },
+            door_bolted: { nameZh: '带门闩的木门', type: 'door', size: [2.2,2.4,0.6], desc: '木门内侧横贯粗重木制门闩与固定闩耳，结构分明' },
+            door_curtained: { nameZh: '带门闩和门帘木门', type: 'door', size: [2.2,2.4,0.6], desc: '带木门闩，外悬蓝印粗布门帘，垂褶自然，古意盎然' },
+          },
+          samples: {
+            sample_1room_3yard: { nameZh: '经典单进农家院 (1房3院)', desc: '西北正房坐北朝南，向南设有密闭无门闩实木房门通入大院，东南开敞院门，三处院落内部打通连成开阔大院。' },
+            sample_2room_2yard: { nameZh: '农家养殖二合院 (2房2院正交)', desc: '北侧并排正房与灶房大屋顶平滑连通，正房设密闭实木房门通向庭院，南侧猪圈与牛棚合并为开阔大院。' },
+            sample_3room_1yard: { nameZh: '幽居雅致三合院 (3房1院L型)', desc: '正房、厢房与灶房呈 L 型合围相连，东侧灶房设密闭实木房门通向东南花园，南侧外墙封闭开窗，围栏留开阔通道。' },
+            sample_4room_0yard: { nameZh: '古朴四联堂屋 (4房合院)', desc: '四大功能居室紧密互联，四间房顶完全一体化覆顶，西南居室设单一一处无门闩密闭实木大门。' },
+          }
+        };
+      }
+
+      setupUI();
+      loadSingleModel('room_main');
+    }
+
+    function setupUI() {
+      // 填充单体按钮
+      const rList = document.getElementById('list-rooms');
+      const yList = document.getElementById('list-yards');
+      const dList = document.getElementById('list-doors');
+      const sList = document.getElementById('list-samples');
+
+      for (const [id, info] of Object.entries(manifest.units)) {
+        const btn = document.createElement('button');
+        btn.className = 'model-btn';
+        btn.innerHTML = `<span class="tag tag-${info.type}">${info.type === 'room' ? '房单元' : (info.type === 'yard' ? '院单元' : '门单元')}</span><b>${info.nameZh}</b><span style="font-size:0.72rem;color:var(--text-muted);">${id}</span>`;
+        btn.onclick = () => loadSingleModel(id);
+
+        if (info.type === 'room') rList.appendChild(btn);
+        else if (info.type === 'yard') yList.appendChild(btn);
+        else if (info.type === 'door') dList.appendChild(btn);
+      }
+
+      if (manifest.samples) {
+        for (const [id, info] of Object.entries(manifest.samples)) {
+          const btn = document.createElement('button');
+          btn.className = 'model-btn';
+          btn.innerHTML = `<span class="tag tag-sample">16x16 组合范例</span><b>${info.nameZh}</b><span style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">${info.desc}</span>`;
+          btn.onclick = () => loadSingleModel(id, true);
+          sList.appendChild(btn);
+        }
+      }
+
+      // 填充工坊下拉选单
+      const slots = ['TL', 'TR', 'BL', 'BR'];
+      for (const s of slots) {
+        const sel = document.getElementById(`sel-${s}`);
+        const optGroupRoom = document.createElement('optgroup');
+        optGroupRoom.label = '--- 房单元 (Room) ---';
+        const optGroupYard = document.createElement('optgroup');
+        optGroupYard.label = '--- 院单元 (Yard) ---';
+
+        for (const [id, info] of Object.entries(manifest.units)) {
+          if (info.type === 'room') {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = `[房] ${info.nameZh}`;
+            optGroupRoom.appendChild(opt);
+          } else if (info.type === 'yard') {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = `[院] ${info.nameZh}`;
+            optGroupYard.appendChild(opt);
+          }
+        }
+        sel.appendChild(optGroupRoom);
+        sel.appendChild(optGroupYard);
+        sel.onchange = updateWorkshopValidation;
+      }
+
+      // 默认工坊配置: TL=room_main, TR=
+      document.getElementById('sel-TL').value = 'room_main';
+      document.getElementById('sel-TR').value = 'yard_veggie';
+      document.getElementById('sel-BL').value = 'yard_poultry';
+      document.getElementById('sel-BR').value = 'yard_doghouse';
+
+      // 门下拉选单
+      const selDoor = document.getElementById('sel-door');
+      for (const [id, info] of Object.entries(manifest.units)) {
+        if (info.type === 'door') {
+          const opt = document.createElement('option');
+          opt.value = id;
+          opt.textContent = `[门] ${info.nameZh}`;
+          selDoor.appendChild(opt);
+        }
+      }
+
+      updateWorkshopValidation();
+
+      // 按钮绑定
+      document.getElementById('btn-apply-custom').onclick = buildCustomCompound;
+      document.getElementById('btn-randomize').onclick = randomizeWorkshop;
+
+      // 标签页切换
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        };
+      });
+
+      // 线框切换
+      document.getElementById('btn-wireframe').onclick = () => {
+        wireframeMode = !wireframeMode;
+        document.getElementById('btn-wireframe').textContent = `网格线框 (${wireframeMode ? 'On' : 'Off'})`;
+        document.getElementById('btn-wireframe').classList.toggle('active', wireframeMode);
+        currentModelGroup.traverse(child => {
+          if (child.isMesh && child.material) {
+            child.material.wireframe = wireframeMode;
+          }
+        });
+      };
+
+      // 协议检测与本地文件直读
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-protocol-banner').style.display = 'block';
+      }
+
+      const fileInput = document.getElementById('local-file-input');
+      const btnPickFile = document.getElementById('btn-pick-file');
+      btnPickFile.onclick = () => fileInput.click();
+      fileInput.onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) loadGlbFromFile(file);
+      };
+
+      // 拖拽 .glb 文件直读
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer?.files?.[0];
+        if (file && file.name.endsWith('.glb')) {
+          loadGlbFromFile(file);
+        }
+      });
+
+      // 重置视角
+      document.getElementById('btn-reset-cam').onclick = () => {
+        camera.position.set(16, 16, 20);
+        controls.target.set(0, 1.5, 0);
+      };
+    }
+
+    function loadGlbFromFile(file) {
+      setLoading(true, `正在解析本地文件: ${file.name}`);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        gltfLoader.parse(
+          e.target.result,
+          '',
+          (gltf) => {
+            while (currentModelGroup.children.length > 0) {
+              currentModelGroup.remove(currentModelGroup.children[0]);
+            }
+            const model = gltf.scene;
+            model.traverse((child) => {
+              if (child.isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+                if (child.material) child.material.wireframe = wireframeMode;
+              }
+            });
+            currentModelGroup.add(model);
+            setLoading(false);
+
+            const baseName = file.name.replace('.glb', '');
+            const info = manifest.units[baseName] || manifest.samples[baseName];
+            document.getElementById('d-id').textContent = baseName;
+            document.getElementById('d-name').textContent = info?.nameZh || file.name;
+            document.getElementById('d-size').textContent = info?.type === 'door' ? '2.2 x 2.4 x 0.6' : '8x8 格';
+            document.getElementById('d-tris').textContent = info?.stats?.triangles || '-';
+            document.getElementById('d-verts').textContent = info?.stats?.vertices || '-';
+            document.getElementById('d-desc').textContent = info?.desc || '本地直接导入查看模型';
+          },
+          (err) => {
+            setLoading(false);
+            alert(`解析模型文件失败: ${err.message}`);
+          }
+        );
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    /** 核心校验逻辑 (与服务端算法一致) */
+    function validateLayout(config) {
+      const roomSlots = [];
+      const yardSlots = [];
+      for (const [k, v] of Object.entries(config)) {
+        if (v.isRoom) roomSlots.push(k);
+        else yardSlots.push(k);
+      }
+
+      if (roomSlots.length === 0) {
+        return { valid: false, reason: '至少需有 1 格为房单元（不可全为院落）。' };
+      }
+      if (roomSlots.length === 1) {
+        return { valid: true, desc: '1房3院：经典单套农庄，房间坐落一隅，三院通透。' };
+      }
+      if (roomSlots.length === 4) {
+        return { valid: true, desc: '4房合院：紧凑四联堂屋，四大功能居室全通。' };
+      }
+      if (roomSlots.length === 3) {
+        return { valid: true, desc: '3房1院L型：三房相通，转角围合一处功能院落。' };
+      }
+
+      // 2 房 2 院
+      const s1 = roomSlots[0];
+      const s2 = roomSlots[1];
+      const coords = {
+        TL: [0, 0], TR: [1, 0], BL: [0, 1], BR: [1, 1]
+      };
+      const dist = Math.abs(coords[s1][0] - coords[s2][0]) + Math.abs(coords[s1][1] - coords[s2][1]);
+      if (dist === 1) {
+        return { valid: true, desc: `2房2院正交相连 [${s1}与${s2}并排]，符合上下左右连通规则。` };
+      }
+      return {
+        valid: false,
+        reason: `️ 规则违背：房单元处于对角线 [${s1} 与 ${s2}]，未在上下或左右相连！两房孤立不可居。`
+      };
+    }
+
+    function updateWorkshopValidation() {
+      const slots = ['TL', 'TR', 'BL', 'BR'];
+      const current = {};
+      for (const s of slots) {
+        const val = document.getElementById(`sel-${s}`).value;
+        const isRoom = val.startsWith('room_');
+        current[s] = { isRoom, val };
+
+        const box = document.getElementById(`slot-box-${s}`);
+        box.classList.toggle('is-room', isRoom);
+        box.classList.toggle('is-yard', !isRoom);
+        box.querySelector('.slot-badge').textContent = isRoom ? '房' : '院';
+      }
+
+      const res = validateLayout(current);
+      const badge = document.getElementById('validation-badge');
+      if (res.valid) {
+        badge.className = 'badge-status badge-valid';
+        badge.innerHTML = `<span> <b>合法布局</b>：${res.desc}</span>`;
+        document.getElementById('btn-apply-custom').disabled = false;
+        document.getElementById('btn-apply-custom').style.opacity = '1';
+      } else {
+        badge.className = 'badge-status badge-invalid';
+        badge.innerHTML = `<span>${res.reason}</span>`;
+        document.getElementById('btn-apply-custom').disabled = true;
+        document.getElementById('btn-apply-custom').style.opacity = '0.5';
+      }
+      return res.valid;
+    }
+
+    function randomizeWorkshop() {
+      const validTopos = [
+        ['TL'], ['TR'], ['BL'], ['BR'],
+        ['TL', 'TR'], ['BL', 'BR'], ['TL', 'BL'], ['TR', 'BR'],
+        ['TL', 'TR', 'BL'], ['TL', 'TR', 'BR'], ['TL', 'BL', 'BR'], ['TR', 'BL', 'BR'],
+        ['TL', 'TR', 'BL', 'BR']
+      ];
+      const rooms = validTopos[Math.floor(Math.random() * validTopos.length)];
+      const roomSet = new Set(rooms);
+
+      const roomIds = Object.keys(manifest.units).filter(k => manifest.units[k].type === 'room');
+      const yardIds = Object.keys(manifest.units).filter(k => manifest.units[k].type === 'yard');
+      const doorIds = Object.keys(manifest.units).filter(k => manifest.units[k].type === 'door');
+
+      for (const s of ['TL', 'TR', 'BL', 'BR']) {
+        const pool = roomSet.has(s) ? roomIds : yardIds;
+        document.getElementById(`sel-${s}`).value = pool[Math.floor(Math.random() * pool.length)];
+      }
+      document.getElementById('sel-door').value = doorIds[Math.floor(Math.random() * doorIds.length)];
+
+      updateWorkshopValidation();
+      buildCustomCompound();
+    }
+
+    async function loadSingleModel(id, isSample = false) {
+      setLoading(true, `正在载入: ${id}.glb`);
+      while (currentModelGroup.children.length > 0) {
+        currentModelGroup.remove(currentModelGroup.children[0]);
+      }
+
+      const glbUrl = `./models/glb/${id}.glb`;
+      gltfLoader.load(
+        glbUrl,
+        (gltf) => {
+          const model = gltf.scene;
+          model.traverse(child => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              if (child.material) child.material.wireframe = wireframeMode;
+            }
+          });
+          currentModelGroup.add(model);
+          setLoading(false);
+
+          // 更新属性看板
+          const info = isSample ? manifest.samples[id] : manifest.units[id];
+          if (info) {
+            document.getElementById('d-id').textContent = id;
+            document.getElementById('d-name').textContent = info.nameZh;
+            document.getElementById('d-size').textContent = isSample ? '16x16 格 (复合院落)' : (info.type === 'door' ? '2.2 x 2.4 x 0.6' : '8x8 格');
+            document.getElementById('d-tris').textContent = info.stats?.triangles || '-';
+            document.getElementById('d-verts').textContent = info.stats?.vertices || '-';
+            document.getElementById('d-desc').textContent = info.desc;
+          }
+        },
+        undefined,
+        (err) => {
+          console.warn(`加载 ${glbUrl} 失败:`, err);
+          setLoading(false);
+          if (window.location.protocol === 'file:') {
+            // file:// 协议受浏览器安全限制，顶部已展示醒
+            document.getElementById('file-protocol-banner').style.display = 'block';
+          } else {
+            alert(`加载模型 ${id}.glb 失败: ${err.message}`);
+          }
+        }
+      );
+    }
+
+    const clientMaterials = {
+      ThatchMain: new THREE.MeshStandardMaterial({ color: 0xCCA053, roughness: 0.9, flatShading: true }),
+      ThatchRidge: new THREE.MeshStandardMaterial({ color: 0xB3853E, roughness: 0.92, flatShading: true }),
+      WoodDark: new THREE.MeshStandardMaterial({ color: 0x4E3520, roughness: 0.85, flatShading: true }),
+      WoodPlank: new THREE.MeshStandardMaterial({ color: 0x8D6846, roughness: 0.82, flatShading: true }),
+      WoodPillar: new THREE.MeshStandardMaterial({ color: 0x6E4D30, roughness: 0.8, flatShading: true }),
+      WallEarth: new THREE.MeshStandardMaterial({ color: 0xC29A66, roughness: 0.95, flatShading: true }),
+      WallBase: new THREE.MeshStandardMaterial({ color: 0xA37848, roughness: 0.95, flatShading: true }),
+      Stone: new THREE.MeshStandardMaterial({ color: 0x7E827A, roughness: 0.9, flatShading: true }),
+      InteriorVoid: new THREE.MeshStandardMaterial({ color: 0x1A1412, roughness: 0.95, flatShading: true }),
+      IronMetal: new THREE.MeshStandardMaterial({ color: 0x2A2A2A, roughness: 0.5, metalness: 0.7, flatShading: true }),
+      WindowPaper: new THREE.MeshStandardMaterial({ color: 0xDFD6C3, roughness: 0.85, flatShading: true }),
+      Bamboo: new THREE.MeshStandardMaterial({ color: 0xA3985E, roughness: 0.7, flatShading: true }),
+      CurtainCloth: new THREE.MeshStandardMaterial({ color: 0x2D4566, roughness: 0.9, flatShading: true }),
+    };
+
+    function addClientBox(group, w, h, d, matName, pos = [0, 0, 0]) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), clientMaterials[matName]);
+      mesh.position.set(...pos);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (wireframeMode) mesh.material.wireframe = true;
+      group.add(mesh);
+      return mesh;
+    }
+
+    function addClientCyl(group, rt, rb, h, segs, matName, pos = [0, 0, 0], rot = [0, 0, 0]) {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, segs), clientMaterials[matName]);
+      mesh.position.set(...pos);
+      mesh.rotation.set(...rot);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (wireframeMode) mesh.material.wireframe = true;
+      group.add(mesh);
+      return mesh;
+    }
+
+    function createRectangularThatchRoof(cx, cz, spanW, spanD, ridgeLen, ridgeDir = 'X') {
+      const roof = new THREE.Group();
+      roof.position.set(cx, 0, cz);
+      const baseH = 2.66;
+      const peakH = 4.25;
+
+      addClientBox(roof, spanW, 0.28, spanD, 'ThatchMain', [0, baseH + 0.14, 0]);
+
+      const steps = 4;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const curY = THREE.MathUtils.lerp(baseH + 0.18, peakH - 0.22, t);
+        let curW, curD;
+        if (ridgeDir === 'X') {
+          curW = THREE.MathUtils.lerp(spanW, ridgeLen + 0.8, t);
+          curD = THREE.MathUtils.lerp(spanD, 0.9, t);
+        } else {
+          curW = THREE.MathUtils.lerp(spanW, 0.9, t);
+          curD = THREE.MathUtils.lerp(spanD, ridgeLen + 0.8, t);
+        }
+        addClientBox(roof, curW, 0.26, curD, 'ThatchMain', [0, curY, 0]);
+      }
+
+      if (ridgeDir === 'X') {
+        addClientBox(roof, ridgeLen + 0.8, 0.32, 0.75, 'ThatchRidge', [0, peakH, 0]);
+        const numPins = Math.max(3, Math.floor(ridgeLen / 1.4));
+        for (let i = 0; i <= numPins; i++) {
+          const x = -ridgeLen / 2 + (ridgeLen / numPins) * i;
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [x, peakH + 0.1, -0.22], [0.5, 0, 0]);
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [x, peakH + 0.1, 0.22], [-0.5, 0, 0]);
+        }
+      } else {
+        addClientBox(roof, 0.75, 0.32, ridgeLen + 0.8, 'ThatchRidge', [0, peakH, 0]);
+        const numPins = Math.max(3, Math.floor(ridgeLen / 1.4));
+        for (let i = 0; i <= numPins; i++) {
+          const z = -ridgeLen / 2 + (ridgeLen / numPins) * i;
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [-0.22, peakH + 0.1, z], [0, 0, -0.5]);
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [0.22, peakH + 0.1, z], [0, 0, 0.5]);
+        }
+      }
+      return roof;
+    }
+    // L型连续茅草大屋顶
+    function createLShapedThatchRoof(missingSlot) {
+      const roof = new THREE.Group();
+      roof.name = 'l_shaped_thatch_roof';
+      const baseH = 2.66;
+      const peakH = 4.25;
+
+      let cx, cz, farX, farZ;
+      if (missingSlot === 'BR') {
+        cx = -4; cz = -4; farX = 4; farZ = 4;
+      } else if (missingSlot === 'BL') {
+        cx = 4; cz = -4; farX = -4; farZ = 4;
+      } else if (missingSlot === 'TR') {
+        cx = -4; cz = 4; farX = 4; farZ = -4;
+      } else { // TL
+        cx = 4; cz = 4; farX = -4; farZ = -4;
+      }
+
+      const dirX = Math.sign(farX - cx);
+      const dirZ = Math.sign(farZ - cz);
+
+      // 1. 底层出檐与收分层
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const curY = (i === 0) ? (baseH + 0.14) : THREE.MathUtils.lerp(baseH + 0.18, peakH - 0.22, t);
+        const h = (i === 0) ? 0.28 : 0.26;
+        const curW = THREE.MathUtils.lerp(8.4, 0.9, t);
+        const farReach = THREE.MathUtils.lerp(4.2, 2.6, t);
+
+        // 水平翼
+        const xCorner = cx - dirX * curW / 2;
+        const xFar = farX + dirX * farReach;
+        const xMin = Math.min(xCorner, xFar);
+        const xMax = Math.max(xCorner, xFar);
+        const xSpan = xMax - xMin;
+        const xMid = (xMin + xMax) / 2;
+        addClientBox(roof, xSpan, h, curW, 'ThatchMain', [xMid, curY, cz]);
+
+        // 垂直翼
+        const zCorner = cz - dirZ * curW / 2;
+        const zFar = farZ + dirZ * farReach;
+        const zMin = Math.min(zCorner, zFar);
+        const zMax = Math.max(zCorner, zFar);
+        const zSpan = zMax - zMin;
+        const zMid = (zMin + zMax) / 2;
+        addClientBox(roof, curW, h, zSpan, 'ThatchMain', [cx, curY, zMid]);
+      }
+
+      // 2. 脊顶大梁 (L型相交)
+      const ridgeFarReach = 2.6;
+      const horizRidgeStart = cx - dirX * 0.4;
+      const horizRidgeEnd = farX + dirX * ridgeFarReach;
+      const hRMin = Math.min(horizRidgeStart, horizRidgeEnd);
+      const hRMax = Math.max(horizRidgeStart, horizRidgeEnd);
+      const hRSpan = hRMax - hRMin;
+      const hRMid = (hRMin + hRMax) / 2;
+      addClientBox(roof, hRSpan, 0.32, 0.75, 'ThatchRidge', [hRMid, peakH, cz]);
+
+      const vertRidgeStart = cz - dirZ * 0.4;
+      const vertRidgeEnd = farZ + dirZ * ridgeFarReach;
+      const vRMin = Math.min(vertRidgeStart, vertRidgeEnd);
+      const vRMax = Math.max(vertRidgeStart, vertRidgeEnd);
+      const vRSpan = vRMax - vRMin;
+      const vRMid = (vRMin + vRMax) / 2;
+      addClientBox(roof, 0.75, 0.32, vRSpan, 'ThatchRidge', [cx, peakH, vRMid]);
+
+      // 角脊宝顶
+      addClientBox(roof, 0.95, 0.36, 0.95, 'ThatchRidge', [cx, peakH + 0.02, cz]);
+
+      // 木架压条
+      for (let i = 1; i <= 5; i++) {
+        const px = cx + dirX * (0.8 + i * 1.35);
+        if ((dirX > 0 && px <= hRMax) || (dirX < 0 && px >= hRMin)) {
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [px, peakH + 0.1, cz - 0.22], [0.5, 0, 0]);
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [px, peakH + 0.1, cz + 0.22], [-0.5, 0, 0]);
+        }
+      }
+      for (let i = 1; i <= 5; i++) {
+        const pz = cz + dirZ * (0.8 + i * 1.35);
+        if ((dirZ > 0 && pz <= vRMax) || (dirZ < 0 && pz >= vRMin)) {
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [cx - 0.22, peakH + 0.1, pz], [0, 0, -0.5]);
+          addClientCyl(roof, 0.035, 0.035, 0.9, 4, 'WoodDark', [cx + 0.22, peakH + 0.1, pz], [0, 0, 0.5]);
+        }
+      }
+      addClientCyl(roof, 0.04, 0.04, 1.1, 4, 'WoodDark', [cx, peakH + 0.12, cz], [0.35 * dirZ, 0, -0.35 * dirX]);
+
+      return roof;
+    }
+
+    function createCompoundRoomBridges(roomSlots) {
+      const bridgeGroup = new THREE.Group();
+      bridgeGroup.name = 'connecting_room_walls';
+      const roomSet = new Set(roomSlots);
+
+      const wallH = 2.16;
+      const wallY = 0.20 + wallH / 2;
+      const beamY = 2.46;
+
+      // 1. 水平连接：TL 与 TR
+      if (roomSet.has('TL') && roomSet.has('TR')) {
+        addClientBox(bridgeGroup, 1.0, 0.15, 7.2, 'WallBase', [0, 0.125, -4]);
+        addClientBox(bridgeGroup, 1.00, wallH, 0.32, 'WallEarth', [0, wallY, -7.4]);
+        addClientBox(bridgeGroup, 1.00, 0.20, 0.24, 'WoodPillar', [0, beamY, -7.4]);
+        if (!roomSet.has('BL') || !roomSet.has('BR')) {
+          addClientBox(bridgeGroup, 1.00, wallH, 0.32, 'WallEarth', [0, wallY, -0.6]);
+          addClientBox(bridgeGroup, 1.00, 0.20, 0.24, 'WoodPillar', [0, beamY, -0.6]);
+        }
+        addClientBox(bridgeGroup, 0.20, 0.20, 6.56, 'WoodPillar', [0, beamY, -4]);
+      }
+
+      // 2. 水平连接：BL 与 BR
+      if (roomSet.has('BL') && roomSet.has('BR')) {
+        addClientBox(bridgeGroup, 1.0, 0.15, 7.2, 'WallBase', [0, 0.125, 4]);
+        addClientBox(bridgeGroup, 1.00, wallH, 0.32, 'WallEarth', [0, wallY, 7.4]);
+        addClientBox(bridgeGroup, 1.00, 0.20, 0.24, 'WoodPillar', [0, beamY, 7.4]);
+        if (!roomSet.has('TL') || !roomSet.has('TR')) {
+          addClientBox(bridgeGroup, 1.00, wallH, 0.32, 'WallEarth', [0, wallY, 0.6]);
+          addClientBox(bridgeGroup, 1.00, 0.20, 0.24, 'WoodPillar', [0, beamY, 0.6]);
+        }
+        addClientBox(bridgeGroup, 0.20, 0.20, 6.56, 'WoodPillar', [0, beamY, 4]);
+      }
+
+      // 3. 垂直连接：TL 与 BL
+      if (roomSet.has('TL') && roomSet.has('BL')) {
+        addClientBox(bridgeGroup, 7.2, 0.15, 1.0, 'WallBase', [-4, 0.125, 0]);
+        addClientBox(bridgeGroup, 0.32, wallH, 1.44, 'WallEarth', [-7.4, wallY, 0]);
+        addClientBox(bridgeGroup, 0.24, 0.20, 1.44, 'WoodPillar', [-7.4, beamY, 0]);
+        if (!roomSet.has('TR') || !roomSet.has('BR')) {
+          addClientBox(bridgeGroup, 0.32, wallH, 1.44, 'WallEarth', [-0.6, wallY, 0]);
+          addClientBox(bridgeGroup, 0.24, 0.20, 1.44, 'WoodPillar', [-0.6, beamY, 0]);
+        }
+        addClientBox(bridgeGroup, 6.56, 0.20, 0.20, 'WoodPillar', [-4, beamY, 0]);
+      }
+
+      // 4. 垂直连接：TR 与 BR
+      if (roomSet.has('TR') && roomSet.has('BR')) {
+        addClientBox(bridgeGroup, 7.2, 0.15, 1.0, 'WallBase', [4, 0.125, 0]);
+        addClientBox(bridgeGroup, 0.32, wallH, 1.44, 'WallEarth', [7.4, wallY, 0]);
+        addClientBox(bridgeGroup, 0.24, 0.20, 1.44, 'WoodPillar', [7.4, beamY, 0]);
+        if (!roomSet.has('TL') || !roomSet.has('BL')) {
+          addClientBox(bridgeGroup, 0.32, wallH, 1.44, 'WallEarth', [0.6, wallY, 0]);
+          addClientBox(bridgeGroup, 0.24, 0.20, 1.44, 'WoodPillar', [0.6, beamY, 0]);
+        }
+        addClientBox(bridgeGroup, 6.56, 0.20, 0.20, 'WoodPillar', [4, beamY, 0]);
+      }
+
+      // 5. 四房合院中心基座平接
+      if (roomSlots.length === 4) {
+        addClientBox(bridgeGroup, 1.0, 0.15, 1.0, 'WallBase', [0, 0.125, 0]);
+      }
+
+      return bridgeGroup;
+    }
+
+    function createConnectedCompoundRoof(roomSlots) {
+      const roofGroup = new THREE.Group();
+      roofGroup.name = 'connected_compound_roof';
+      const roomSet = new Set(roomSlots);
+
+      if (roomSlots.length === 1) {
+        const coords = { TL: [-4, -4], TR: [4, -4], BL: [-4, 4], BR: [4, 4] };
+        const [cx, cz] = coords[roomSlots[0]];
+        roofGroup.add(createRectangularThatchRoof(cx, cz, 8.4, 8.4, 5.2, 'X'));
+        return roofGroup;
+      }
+      if (roomSlots.length === 2) {
+        if (roomSet.has('TL') && roomSet.has('TR')) {
+          roofGroup.add(createRectangularThatchRoof(0, -4, 16.4, 8.4, 13.2, 'X'));
+        } else if (roomSet.has('BL') && roomSet.has('BR')) {
+          roofGroup.add(createRectangularThatchRoof(0, 4, 16.4, 8.4, 13.2, 'X'));
+        } else if (roomSet.has('TL') && roomSet.has('BL')) {
+          roofGroup.add(createRectangularThatchRoof(-4, 0, 8.4, 16.4, 13.2, 'Z'));
+        } else if (roomSet.has('TR') && roomSet.has('BR')) {
+          roofGroup.add(createRectangularThatchRoof(4, 0, 8.4, 16.4, 13.2, 'Z'));
+        }
+        return roofGroup;
+      }
+      if (roomSlots.length === 3) {
+        const missingSlot = ['TL', 'TR', 'BL', 'BR'].find(s => !roomSet.has(s));
+        roofGroup.add(createLShapedThatchRoof(missingSlot));
+        return roofGroup;
+      }
+      if (roomSlots.length === 4) {
+        roofGroup.add(createRectangularThatchRoof(0, -4, 16.4, 8.4, 13.2, 'X'));
+        roofGroup.add(createRectangularThatchRoof(0, 4, 16.4, 8.4, 13.2, 'X'));
+        roofGroup.add(createRectangularThatchRoof(-4, 0, 8.4, 16.4, 13.2, 'Z'));
+        roofGroup.add(createRectangularThatchRoof(4, 0, 8.4, 16.4, 13.2, 'Z'));
+        return roofGroup;
+      }
+      return roofGroup;
+    }
+
+    function createMergedPerimeterFence(yardSlots) {
+      const group = new THREE.Group();
+      group.name = 'merged_perimeter_fences';
+      const slotCoords = {
+        TL: { col: 0, row: 0, minX: -8, maxX: 0, minZ: -8, maxZ: 0, cx: -4, cz: -4 },
+        TR: { col: 1, row: 0, minX: 0, maxX: 8, minZ: -8, maxZ: 0, cx: 4, cz: -4 },
+        BL: { col: 0, row: 1, minX: -8, maxX: 0, minZ: 0, maxZ: 8, cx: -4, cz: 4 },
+        BR: { col: 1, row: 1, minX: 0, maxX: 8, minZ: 0, maxZ: 8, cx: 4, cz: 4 },
+      };
+
+      function addFenceSegment(x1, z1, x2, z2) {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const midX = (x1 + x2) / 2;
+        const midZ = (z1 + z2) / 2;
+        const isZAxis = Math.abs(x1 - x2) < 0.01;
+        if (isZAxis) {
+          addClientBox(group, 0.08, 0.08, len, 'WoodPlank', [midX, 0.65, midZ]);
+          addClientBox(group, 0.08, 0.08, len, 'WoodPlank', [midX, 0.32, midZ]);
+          for (let z = Math.min(z1, z2) + 0.3; z <= Math.max(z1, z2) - 0.2; z += 1.2) {
+            addClientCyl(group, 0.06, 0.06, 0.95, 5, 'WoodPillar', [midX, 0.48, z]);
+          }
+        } else {
+          addClientBox(group, len, 0.08, 0.08, 'WoodPlank', [midX, 0.65, midZ]);
+          addClientBox(group, len, 0.08, 0.08, 'WoodPlank', [midX, 0.32, midZ]);
+          for (let x = Math.min(x1, x2) + 0.3; x <= Math.max(x1, x2) - 0.2; x += 1.2) {
+            addClientCyl(group, 0.06, 0.06, 0.95, 5, 'WoodPillar', [x, 0.48, midZ]);
+          }
+        }
+      }
+
+      for (const s of yardSlots) {
+        const c = slotCoords[s];
+        if (c.row === 0) addFenceSegment(c.minX + 0.1, -7.9, c.maxX - 0.1, -7.9);
+        if (c.col === 0) addFenceSegment(-7.9, c.minZ + 0.1, -7.9, c.maxZ - 0.1);
+        if (c.col === 1) addFenceSegment(7.9, c.minZ + 0.1, 7.9, c.maxZ - 0.1);
+        if (c.row === 1) {
+          addFenceSegment(c.minX + 0.1, 7.9, c.maxX - 0.1, 7.9);
+        }
+      }
+      return group;
+    }
+
+    function addClientLatticeWindow(group, w, h, d, pos, rot = [0, 0, 0]) {
+      const sub = new THREE.Group();
+      sub.position.set(...pos);
+      sub.rotation.set(...rot);
+
+      addClientBox(sub, w - 0.04, h - 0.04, 0.02, 'InteriorVoid', [0, 0, -0.02]);
+      addClientBox(sub, w - 0.06, h - 0.06, 0.02, 'WindowPaper', [0, 0, 0]);
+
+      const fThick = 0.08;
+      addClientBox(sub, w, fThick, d, 'WoodDark', [0, h / 2 - fThick / 2, 0]);
+      addClientBox(sub, w, fThick, d, 'WoodDark', [0, -h / 2 + fThick / 2, 0]);
+      addClientBox(sub, fThick, h - fThick * 2, d, 'WoodDark', [-w / 2 + fThick / 2, 0, 0]);
+      addClientBox(sub, fThick, h - fThick * 2, d, 'WoodDark', [w / 2 - fThick / 2, 0, 0]);
+
+      const barThick = 0.04;
+      addClientBox(sub, barThick, h - fThick * 2, d * 0.9, 'WoodDark', [0, 0, 0]);
+      addClientBox(sub, w - fThick * 2, barThick, d * 0.9, 'WoodDark', [0, 0, 0]);
+
+      group.add(sub);
+      return sub;
+    }
+
+    function addClientDoor(group, pos = [0, 1.28, 3.4], rot = [0, 0, 0], doorType = 'door_wooden') {
+      const doorway = new THREE.Group();
+      doorway.name = 'airtight_unbolted_door';
+      doorway.position.set(...pos);
+      doorway.rotation.set(...rot);
+
+      const frameW = 2.20;
+      const frameH = 2.16;
+      const jambThick = 0.14;
+      const jambDepth = 0.36;
+
+      // 1. 门框门套
+      addClientBox(doorway, jambThick, frameH, jambDepth, 'WoodDark', [-frameW / 2 + jambThick / 2, 0, 0]);
+      addClientBox(doorway, jambThick, frameH, jambDepth, 'WoodDark', [frameW / 2 - jambThick / 2, 0, 0]);
+      addClientBox(doorway, frameW, 0.16, jambDepth + 0.02, 'WoodDark', [0, frameH / 2 - 0.08, 0]);
+      addClientBox(doorway, frameW, 0.12, jambDepth + 0.02, 'WoodDark', [0, -frameH / 2 + 0.06, 0]);
+
+      const clearW = frameW - jambThick * 2; // 1.92
+      const clearH = frameH - 0.16 - 0.12;  // 1.88
+      const clearCenterY = -0.02;
+
+      // 2. 内部深色止口背板 (密闭遮光)
+      addClientBox(doorway, clearW + 0.10, clearH + 0.10, 0.04, 'InteriorVoid', [0, clearCenterY, -0.08]);
+
+      const leafW = clearW / 2 + 0.02; // 0.98
+      const leafH = clearH + 0.04;     // 1.92
+
+      if (doorType === 'door_wicker') {
+        for (const dir of [-1, 1]) {
+          addClientBox(doorway, leafW, leafH, 0.04, 'WoodPlank', [dir * clearW / 4, clearCenterY, 0.02]);
+          for (let y = clearCenterY - 0.7; y <= clearCenterY + 0.7; y += 0.28) {
+            addClientBox(doorway, leafW - 0.04, 0.03, 0.02, 'Bamboo', [dir * clearW / 4, y, 0.045]);
+          }
+        }
+      } else {
+        for (const dir of [-1, 1]) {
+          addClientBox(doorway, leafW, leafH, 0.06, 'WoodPlank', [dir * clearW / 4, clearCenterY, 0.02]);
+          addClientBox(doorway, leafW - 0.02, 0.08, 0.03, 'WoodDark', [dir * clearW / 4, clearCenterY + 0.45, 0.055]);
+          addClientBox(doorway, leafW - 0.02, 0.08, 0.03, 'WoodDark', [dir * clearW / 4, clearCenterY - 0.45, 0.055]);
+          addClientCyl(doorway, 0.045, 0.045, 0.02, 6, 'IronMetal', [dir * 0.22, clearCenterY, 0.07], [Math.PI / 2, 0, 0]);
+        }
+        addClientBox(doorway, 0.08, leafH, 0.03, 'WoodDark', [0, clearCenterY, 0.055]);
+
+        if (doorType === 'door_bolted' || doorType === 'door_curtained') {
+          addClientBox(doorway, 1.75, 0.14, 0.08, 'WoodDark', [0, clearCenterY, -0.06]);
+          addClientBox(doorway, 0.12, 0.18, 0.12, 'WoodDark', [-0.65, clearCenterY, -0.06]);
+          addClientBox(doorway, 0.12, 0.18, 0.12, 'WoodDark', [0.65, clearCenterY, -0.06]);
+        }
+
+        if (doorType === 'door_curtained') {
+          addClientCyl(doorway, 0.025, 0.025, 1.95, 5, 'Bamboo', [0, clearCenterY + 0.95, 0.10], [0, 0, Math.PI / 2]);
+          for (const dir of [-1, 1]) {
+            addClientBox(doorway, 0.84, 1.65, 0.02, 'CurtainCloth', [dir * 0.44, clearCenterY + 0.10, 0.10]);
+          }
+        }
+      }
+
+      group.add(doorway);
+      return doorway;
+    }
+
+    function setClientRoomCourtyardDoor(roomGroup, wallName, doorType = 'door_wooden') {
+      const wall = roomGroup.getObjectByName(wallName);
+      if (!wall) return;
+
+      const wallH = 2.16;
+      const wallY = 0.20 + wallH / 2;
+      const beamY = 2.46;
+
+      while (wall.children.length > 0) {
+        wall.remove(wall.children[0]);
+      }
+
+      const steps = new THREE.Group();
+      steps.name = 'entrance_steps';
+
+      if (wallName === 'wall_south') {
+        addClientBox(wall, 7.0, 0.20, 0.24, 'WoodPillar', [0, beamY, 3.4]);
+        addClientBox(wall, 2.12, wallH, 0.32, 'WallEarth', [-2.16, wallY, 3.4]);
+        addClientBox(wall, 2.12, wallH, 0.32, 'WallEarth', [2.16, wallY, 3.4]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [-2.16, 1.35, 3.4], [0, 0, 0]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [2.16, 1.35, 3.4], [0, 0, 0]);
+        addClientDoor(wall, [0, wallY, 3.4], [0, 0, 0], doorType);
+        addClientBox(steps, 2.4, 0.12, 0.35, 'Stone', [0, 0.11, 3.775]);
+        addClientBox(steps, 2.6, 0.09, 0.35, 'Stone', [0, 0.095, 4.125]);
+      } else if (wallName === 'wall_east') {
+        addClientBox(wall, 0.24, 0.20, 6.56, 'WoodPillar', [3.4, beamY, 0]);
+        addClientBox(wall, 0.32, wallH, 2.12, 'WallEarth', [3.4, wallY, -2.16]);
+        addClientBox(wall, 0.32, wallH, 2.12, 'WallEarth', [3.4, wallY, 2.16]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [3.4, 1.35, -2.16], [0, Math.PI / 2, 0]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [3.4, 1.35, 2.16], [0, Math.PI / 2, 0]);
+        addClientDoor(wall, [3.4, wallY, 0], [0, Math.PI / 2, 0], doorType);
+        addClientBox(steps, 0.35, 0.12, 2.4, 'Stone', [3.775, 0.11, 0]);
+        addClientBox(steps, 0.35, 0.09, 2.6, 'Stone', [4.125, 0.095, 0]);
+      } else if (wallName === 'wall_west') {
+        addClientBox(wall, 0.24, 0.20, 6.56, 'WoodPillar', [-3.4, beamY, 0]);
+        addClientBox(wall, 0.32, wallH, 2.12, 'WallEarth', [-3.4, wallY, -2.16]);
+        addClientBox(wall, 0.32, wallH, 2.12, 'WallEarth', [-3.4, wallY, 2.16]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [-3.4, 1.35, -2.16], [0, -Math.PI / 2, 0]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [-3.4, 1.35, 2.16], [0, -Math.PI / 2, 0]);
+        addClientDoor(wall, [-3.4, wallY, 0], [0, -Math.PI / 2, 0], doorType);
+        addClientBox(steps, 0.35, 0.12, 2.4, 'Stone', [-3.775, 0.11, 0]);
+        addClientBox(steps, 0.35, 0.09, 2.6, 'Stone', [-4.125, 0.095, 0]);
+      } else if (wallName === 'wall_north') {
+        addClientBox(wall, 7.0, 0.20, 0.24, 'WoodPillar', [0, beamY, -3.4]);
+        addClientBox(wall, 2.12, wallH, 0.32, 'WallEarth', [-2.16, wallY, -3.4]);
+        addClientBox(wall, 2.12, wallH, 0.32, 'WallEarth', [2.16, wallY, -3.4]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [-2.16, 1.35, -3.4], [0, Math.PI, 0]);
+        addClientLatticeWindow(wall, 1.1, 1.0, 0.40, [2.16, 1.35, -3.4], [0, Math.PI, 0]);
+        addClientDoor(wall, [0, wallY, -3.4], [0, Math.PI, 0], doorType);
+        addClientBox(steps, 2.4, 0.12, 0.35, 'Stone', [0, 0.11, -3.775]);
+        addClientBox(steps, 2.6, 0.09, 0.35, 'Stone', [0, 0.095, -4.125]);
+      }
+      wall.add(steps);
+    }
+
+    function convertClientWallToSolid(roomGroup, wallName) {
+      const wall = roomGroup.getObjectByName(wallName);
+      if (!wall) return;
+
+      const wallH = 2.16;
+      const wallY = 0.20 + wallH / 2;
+      const beamY = 2.46;
+
+      while (wall.children.length > 0) {
+        wall.remove(wall.children[0]);
+      }
+
+      if (wallName === 'wall_south') {
+        addClientBox(wall, 7.0, 0.20, 0.24, 'WoodPillar', [0, beamY, 3.4]);
+        addClientBox(wall, 6.44, wallH, 0.32, 'WallEarth', [0, wallY, 3.4]);
+        addClientLatticeWindow(wall, 1.8, 1.1, 0.40, [0, 1.35, 3.4], [0, 0, 0]);
+      } else if (wallName === 'wall_north') {
+        addClientBox(wall, 7.0, 0.20, 0.24, 'WoodPillar', [0, beamY, -3.4]);
+        addClientBox(wall, 6.44, wallH, 0.32, 'WallEarth', [0, wallY, -3.4]);
+        addClientLatticeWindow(wall, 1.8, 0.6, 0.40, [0, 1.90, -3.4], [0, Math.PI, 0]);
+      } else if (wallName === 'wall_east') {
+        addClientBox(wall, 0.24, 0.20, 6.56, 'WoodPillar', [3.4, beamY, 0]);
+        addClientBox(wall, 0.32, wallH, 6.44, 'WallEarth', [3.4, wallY, 0]);
+        addClientLatticeWindow(wall, 1.6, 1.1, 0.40, [3.4, 1.35, 0], [0, Math.PI / 2, 0]);
+      } else if (wallName === 'wall_west') {
+        addClientBox(wall, 0.24, 0.20, 6.56, 'WoodPillar', [-3.4, beamY, 0]);
+        addClientBox(wall, 0.32, wallH, 6.44, 'WallEarth', [-3.4, wallY, 0]);
+        addClientLatticeWindow(wall, 1.6, 1.1, 0.40, [-3.4, 1.35, 0], [0, -Math.PI / 2, 0]);
+      }
+    }
+
+    async function buildCustomCompound() {
+      if (!updateWorkshopValidation()) return;
+      setLoading(true, '正在拼装 16x16 复合农舍 (无缝连续外墙、连续屋顶与合并院落)...');
+
+      while (currentModelGroup.children.length > 0) {
+        currentModelGroup.remove(currentModelGroup.children[0]);
+      }
+
+      const slots = {
+        TL: { id: document.getElementById('sel-TL').value, pos: [-4, 0, -4] },
+        TR: { id: document.getElementById('sel-TR').value, pos: [4, 0, -4] },
+        BL: { id: document.getElementById('sel-BL').value, pos: [-4, 0, 4] },
+        BR: { id: document.getElementById('sel-BR').value, pos: [4, 0, 4] },
+      };
+      const doorId = document.getElementById('sel-door').value;
+
+      const roomSlots = [];
+      const yardSlots = [];
+      const roomMeshes = new Map();
+
+      for (const [slot, data] of Object.entries(slots)) {
+        if (data.id.startsWith('room_')) roomSlots.push(slot);
+        else yardSlots.push(slot);
+      }
+
+      const loadPromises = Object.entries(slots).map(([slot, data]) => {
+        return new Promise((resolve) => {
+          gltfLoader.load(`./models/glb/${data.id}.glb`, (gltf) => {
+            const m = gltf.scene;
+            const isRoom = data.id.startsWith('room_');
+
+            if (isRoom) {
+              roomMeshes.set(slot, m);
+              // 1. 移除房单元自带的单体小坡顶
+              const toRemove = [];
+              m.traverse(child => {
+                if (child.name === 'unit_roof' || (child.isMesh && child.material && (child.material.name === 'ThatchMain' || child.material.name === 'ThatchRidge'))) {
+                  toRemove.push(child);
+                }
+              });
+              for (const r of toRemove) {
+                if (r.parent) r.parent.remove(r);
+              }
+
+              // 2. 移除与相邻房间接触的内侧阻隔墙，连通室内并打
+              if (slot === 'TL') {
+                if (roomSlots.includes('TR')) { const w = m.getObjectByName('wall_east'); if (w && w.parent) w.parent.remove(w); }
+                if (roomSlots.includes('BL')) { const w = m.getObjectByName('wall_south'); if (w && w.parent) w.parent.remove(w); }
+              } else if (slot === 'TR') {
+                if (roomSlots.includes('TL')) { const w = m.getObjectByName('wall_west'); if (w && w.parent) w.parent.remove(w); }
+                if (roomSlots.includes('BR')) { const w = m.getObjectByName('wall_south'); if (w && w.parent) w.parent.remove(w); }
+              } else if (slot === 'BL') {
+                if (roomSlots.includes('BR')) { const w = m.getObjectByName('wall_east'); if (w && w.parent) w.parent.remove(w); }
+                if (roomSlots.includes('TL')) { const w = m.getObjectByName('wall_north'); if (w && w.parent) w.parent.remove(w); }
+              } else if (slot === 'BR') {
+                if (roomSlots.includes('BL')) { const w = m.getObjectByName('wall_west'); if (w && w.parent) w.parent.remove(w); }
+                if (roomSlots.includes('TR')) { const w = m.getObjectByName('wall_north'); if (w && w.parent) w.parent.remove(w); }
+              }
+            } else {
+              // 院单元：移除自带的单体四方小围栏，由外围合并篱笆统
+              const sf = m.getObjectByName('standalone_fence');
+              if (sf && sf.parent) {
+                sf.parent.remove(sf);
+              } else {
+                const toRemove = [];
+                m.traverse(child => {
+                  if (child.name === 'standalone_fence' || child.parent?.name === 'standalone_fence') {
+                    toRemove.push(child);
+                  }
+                });
+                for (const f of toRemove) {
+                  if (f.parent) f.parent.remove(f);
+                }
+              }
+            }
+
+            m.position.set(...data.pos);
+            m.traverse(child => {
+              if (child.isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+                if (child.material) child.material.wireframe = wireframeMode;
+              }
+            });
+            currentModelGroup.add(m);
+            resolve();
+          });
+        });
+      });
+
+      await Promise.all(loadPromises);
+
+      // 确定主入口房间与朝向 (全院仅留一处密闭无门闩实木
+      let primaryDoorSlot = null;
+      let primaryDoorWall = 'wall_south';
+      if (yardSlots.length > 0) {
+        const doorPriorities = [
+          { room: 'TL', yard: 'BL', wall: 'wall_south' },
+          { room: 'TR', yard: 'BR', wall: 'wall_south' },
+          { room: 'TL', yard: 'TR', wall: 'wall_east' },
+          { room: 'TR', yard: 'TL', wall: 'wall_west' },
+          { room: 'BL', yard: 'BR', wall: 'wall_east' },
+          { room: 'BR', yard: 'BL', wall: 'wall_west' },
+          { room: 'BL', yard: 'TL', wall: 'wall_north' },
+          { room: 'BR', yard: 'TR', wall: 'wall_north' },
+        ];
+        for (const p of doorPriorities) {
+          if (roomSlots.includes(p.room) && yardSlots.includes(p.yard)) {
+            primaryDoorSlot = p.room;
+            primaryDoorWall = p.wall;
+            break;
+          }
+        }
+        if (!primaryDoorSlot) {
+          primaryDoorSlot = roomSlots[0];
+          primaryDoorWall = 'wall_south';
+        }
+      } else {
+        primaryDoorSlot = roomSlots.includes('BL') ? 'BL' : roomSlots[0];
+        primaryDoorWall = 'wall_south';
+      }
+
+      // 遍历所有房单元实例：安装唯一主门，其余外墙门洞全部
+      for (const [slot, clone] of roomMeshes.entries()) {
+        if (slot === primaryDoorSlot) {
+          setClientRoomCourtyardDoor(clone, primaryDoorWall, doorId);
+          if (primaryDoorWall !== 'wall_south') {
+            convertClientWallToSolid(clone, 'wall_south');
+          }
+        } else {
+          convertClientWallToSolid(clone, 'wall_south');
+        }
+      }
+
+      // 1. 生成并连接连续相接的房单元外墙、梁架、基座连
+      if (roomSlots.length > 1) {
+        const bridges = createCompoundRoomBridges(roomSlots);
+        currentModelGroup.add(bridges);
+      }
+
+      // 2. 生成并添加平滑接续连续屋顶 (含 3 房真实
+      const continuousRoof = createConnectedCompoundRoof(roomSlots);
+      currentModelGroup.add(continuousRoof);
+
+      // 3. 生成并添加智能合并院落外围篱笆 (完全封闭连
+      if (yardSlots.length > 0) {
+        const mergedFence = createMergedPerimeterFence(yardSlots);
+        currentModelGroup.add(mergedFence);
+      }
+
+      setLoading(false);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    init();
+  </script>
+</body>
+</html>

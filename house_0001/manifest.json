@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "category": "house_0001",
+    "name": "原始人营地 Low Poly 组合模型套件 (house_0001)",
+    "gridSize": "16x16 (由四个 8x8 单元构成)",
+    "generatedAt": "2026-10-13T10:05:01.445Z",
+    "formats": [
+      "glb"
+    ]
+  },
+  "units": {
+    "house_0001_room_1_hut_antler": {
+      "id": "house_0001_room_1_hut_antler",
+      "nameZh": "鹿角骨饰茅草屋",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1701,
+        "triangles": 936,
+        "bounds": {
+          "min": [
+            -4.05,
+            -0.34,
+            -4.05
+          ],
+          "max": [
+            4.05,
+            4.05,
+            4.05
+          ],
+          "size": [
+            8.1,
+            4.39,
+            8.1
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_room_1_hut_antler.glb"
+      }
+    },
+    "house_0001_room_1_hut_totem": {
+      "id": "house_0001_room_1_hut_totem",
+      "nameZh": "图腾立柱茅草屋",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1425,
+        "triangles": 782,
+        "bounds": {
+          "min": [
+            -4.05,
+            -0.34,
+            -4.05
+          ],
+          "max": [
+            4.05,
+            4.05,
+            4.05
+          ],
+          "size": [
+            8.1,
+            4.39,
+            8.1
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_room_1_hut_totem.glb"
+      }
+    },
+    "house_0001_room_1_hut_pelts": {
+      "id": "house_0001_room_1_hut_pelts",
+      "nameZh": "兽皮风干茅草屋",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1241,
+        "triangles": 674,
+        "bounds": {
+          "min": [
+            -4.05,
+            -0.34,
+            -4.05
+          ],
+          "max": [
+            4.05,
+            4.05,
+            4.05
+          ],
+          "size": [
+            8.1,
+            4.39,
+            8.1
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_room_1_hut_pelts.glb"
+      }
+    },
+    "house_0001_room_1_hut_herbs": {
+      "id": "house_0001_room_1_hut_herbs",
+      "nameZh": "草药挂束茅草屋",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1387,
+        "triangles": 758,
+        "bounds": {
+          "min": [
+            -4.05,
+            -0.34,
+            -4.05
+          ],
+          "max": [
+            4.05,
+            4.05,
+            4.05
+          ],
+          "size": [
+            8.1,
+            4.39,
+            8.1
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_room_1_hut_herbs.glb"
+      }
+    },
+    "house_0001_room_1_hut_firepot": {
+      "id": "house_0001_room_1_hut_firepot",
+      "nameZh": "祭祀火盆茅草屋",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1377,
+        "triangles": 774,
+        "bounds": {
+          "min": [
+            -4.05,
+            -0.34,
+            -4.05
+          ],
+          "max": [
+            4.05,
+            4.05,
+            4.05
+          ],
+          "size": [
+            8.1,
+            4.39,
+            8.1
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_room_1_hut_firepot.glb"
+      }
+    },
+    "house_0001_yard_1_campfire": {
+      "id": "house_0001_yard_1_campfire",
+      "nameZh": "篝火堆",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 772,
+        "triangles": 460,
+        "bounds": {
+          "min": [
+            -2.09,
+            -0.3,
+            -1.15
+          ],
+          "max": [
+            1.89,
+            1.1,
+            2.09
+          ],
+          "size": [
+            3.98,
+            1.4,
+            3.24
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_campfire.glb"
+      }
+    },
+    "house_0001_yard_1_woodrack": {
+      "id": "house_0001_yard_1_woodrack",
+      "nameZh": "木材架",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 836,
+        "triangles": 480,
+        "bounds": {
+          "min": [
+            -1.7,
+            -0.24,
+            -1.18
+          ],
+          "max": [
+            1.85,
+            1.84,
+            2.41
+          ],
+          "size": [
+            3.55,
+            2.08,
+            3.59
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_woodrack.glb"
+      }
+    },
+    "house_0001_yard_1_dryingrack": {
+      "id": "house_0001_yard_1_dryingrack",
+      "nameZh": "晾晒架",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 778,
+        "triangles": 444,
+        "bounds": {
+          "min": [
+            -2.5,
+            -0.3,
+            -1.07
+          ],
+          "max": [
+            2.5,
+            2.3,
+            1.9
+          ],
+          "size": [
+            5,
+            2.6,
+            2.97
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_dryingrack.glb"
+      }
+    },
+    "house_0001_yard_1_haystack": {
+      "id": "house_0001_yard_1_haystack",
+      "nameZh": "草垛",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 303,
+        "triangles": 152,
+        "bounds": {
+          "min": [
+            -2.25,
+            -0.1,
+            -1.93
+          ],
+          "max": [
+            2.19,
+            2.51,
+            1.95
+          ],
+          "size": [
+            4.44,
+            2.61,
+            3.88
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_haystack.glb"
+      }
+    },
+    "house_0001_yard_1_tether": {
+      "id": "house_0001_yard_1_tether",
+      "nameZh": "拴绳桩",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 394,
+        "triangles": 228,
+        "bounds": {
+          "min": [
+            -0.9,
+            -0.27,
+            -1.75
+          ],
+          "max": [
+            2.19,
+            1.25,
+            0.54
+          ],
+          "size": [
+            3.09,
+            1.52,
+            2.29
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_tether.glb"
+      }
+    },
+    "house_0001_yard_1_stonework": {
+      "id": "house_0001_yard_1_stonework",
+      "nameZh": "石器台",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 438,
+        "triangles": 248,
+        "bounds": {
+          "min": [
+            -1.94,
+            -0.25,
+            -1.15
+          ],
+          "max": [
+            1.26,
+            1.06,
+            1.7
+          ],
+          "size": [
+            3.2,
+            1.31,
+            2.85
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_yard_1_stonework.glb"
+      }
+    },
+    "house_0001_door_1_grass": {
+      "id": "house_0001_door_1_grass",
+      "nameZh": "草门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.2
+      ],
+      "stats": {
+        "vertices": 348,
+        "triangles": 192,
+        "bounds": {
+          "min": [
+            -1.15,
+            -0.2,
+            -0.13
+          ],
+          "max": [
+            1.15,
+            2.27,
+            0.18
+          ],
+          "size": [
+            2.3,
+            2.47,
+            0.31
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_door_1_grass.glb"
+      }
+    },
+    "house_0001_door_1_woodplank": {
+      "id": "house_0001_door_1_woodplank",
+      "nameZh": "木板门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.2
+      ],
+      "stats": {
+        "vertices": 356,
+        "triangles": 200,
+        "bounds": {
+          "min": [
+            -1.15,
+            -0.2,
+            -0.13
+          ],
+          "max": [
+            1.15,
+            2.25,
+            0.16
+          ],
+          "size": [
+            2.3,
+            2.45,
+            0.29
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_0001_door_1_woodplank.glb"
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "series": "house_2001",
+  "label": "升级版古代农舍",
+  "family": "civilization",
+  "plot": {
+    "cols": 2,
+    "rows": 2,
+    "cell": 8,
+    "unit": "8×8"
+  },
+  "slots": [
+    {
+      "id": "TL",
+      "col": 0,
+      "row": 0,
+      "label": "西北"
+    },
+    {
+      "id": "TR",
+      "col": 1,
+      "row": 0,
+      "label": "东北"
+    },
+    {
+      "id": "BL",
+      "col": 0,
+      "row": 1,
+      "label": "西南"
+    },
+    {
+      "id": "BR",
+      "col": 1,
+      "row": 1,
+      "label": "东南"
+    }
+  ],
+  "typeAliases": {
+    "room_large": "room"
+  },
+  "unitKinds": {
+    "room2": {
+      "base": "room",
+      "match": "(^|_)room_2_",
+      "priority": 20,
+      "badge": "2层"
+    },
+    "room": {
+      "base": "room",
+      "match": "(^|_)room_",
+      "priority": 10
+    },
+    "yard": {
+      "base": "yard",
+      "match": "(^|_)yard_|^yard",
+      "priority": 10
+    },
+    "door": {
+      "base": "door",
+      "match": "(^|_)door_|^door",
+      "priority": 10
+    }
+  },
+  "constraints": [
+    {
+      "type": "roomCountRange",
+      "min": 1,
+      "reason": "house_20系列农舍至少需有 2 格为屋单元（不可全为庭院）。"
+    },
+    {
+      "type": "roomCountRange",
+      "min": 2,
+      "reason": "house_20系列农舍必须至少有 2 个屋单元，单屋格局 [{roomSlots}] 不符合殷实农家聚落规制。"
+    },
+    {
+      "type": "minAdjacentRoomPairs",
+      "value": 1,
+      "reason": "️ 规则违背：房单元处于对角线 [{roomSlotsArrow}]，未在上下或左右相连，无法自然合抱庭院！"
+    },
+    {
+      "type": "kindCount",
+      "kind": "room2",
+      "min": 1,
+      "max": 2,
+      "when": {
+        "roomCount": 4
+      },
+      "reason": "️ 规则违背：四个格子皆为屋单元时，只允许 1 个或 2 个双层屋（当前为 {room2Count} 个）！"
+    },
+    {
+      "type": "kindAdjacent",
+      "kind": "room2",
+      "minCount": 2,
+      "require": true,
+      "when": {
+        "roomCount": 4
+      },
+      "reason": "️ 规则违背：2个双层屋处于对角线 [{room2Slots}]！双层屋不可对角线摆放，必须并列摆放（上下或左右相邻）。"
+    }
+  ],
+  "merges": [],
+  "fullRoomMerge": null,
+  "descs": {
+    "2": "2房2院正交相连（[{roomSlotsArrow}]并排，含{room2Count}栋双层屋），上下左右自然连通。",
+    "3": "3房1院L型三合院（含{room2Count}栋双层屋），环绕[{yardSlots}]功能庭院。",
+    "4#room2=2": "4房大宅（含 2 栋并列双层阁楼 [{room2Slots}]），错落有致，气派规整。",
+    "4#room2=1": "4房大宅（含 1 栋高耸双层阁楼 [{room2Slots}]），高低呼应，主次分明。"
+  },
+  "defaults": {
+    "slots": {
+      "TL": "house_2001_room_2_loft",
+      "TR": "house_2001_room_1_main",
+      "BL": "house_2001_yard_1_pigsty",
+      "BR": "house_2001_yard_1_cattleshed"
+    },
+    "door": "house_2001_door_1_carved"
+  },
+  "hints": {
+    "gridTitle": "四个角单元自由选配 (2×2 格网)",
+    "gridSubtitle": "每个 8×8 格",
+    "plotText": "16x16",
+    "plotName": "16×16",
+    "assembleLabel": "正在并行装配 16x16 复合聚落",
+    "icon": ""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "port": 5188,
+  "roots": [
+    { "id": "gemini_models", "path": ".", "label": "Low Poly 模型资产库 (Tribes, Camps and Houses)" }
+  ],
+  "excludeDirs": [
+    "node_modules", ".git", ".vite", "dist", "release", "tools"
+  ],
+  "excludePaths": ["models"],
+  "modelExts": [".glb", ".gltf"],
+  "formatDirs": ["glb", "gltf"],
+  "interfacePrefixes": [
+    "socket", "attach", "anchor", "mount", "snap", "slot", "hook", "port", "conn",
+    "door", "exit", "entry", "loc", "point", "pt"
+  ],
+  "statePrefixes": [],
+  "detachablePrefixes": ["standalone", "opt", "optional"],
+  "stateWords": []
+}

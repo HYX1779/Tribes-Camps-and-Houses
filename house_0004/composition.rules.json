@@ -1,0 +1,101 @@
+{
+  "series": "house_0004",
+  "label": "滨海渔人部落",
+  "family": "camp",
+  "plot": {
+    "cols": 2,
+    "rows": 2,
+    "cell": 8,
+    "unit": "8×8"
+  },
+  "slots": [
+    {
+      "id": "TL",
+      "col": 0,
+      "row": 0,
+      "label": "西北"
+    },
+    {
+      "id": "TR",
+      "col": 1,
+      "row": 0,
+      "label": "东北"
+    },
+    {
+      "id": "BL",
+      "col": 0,
+      "row": 1,
+      "label": "西南"
+    },
+    {
+      "id": "BR",
+      "col": 1,
+      "row": 1,
+      "label": "东南"
+    }
+  ],
+  "typeAliases": {
+    "room_large": "room"
+  },
+  "unitKinds": {
+    "room": {
+      "base": "room",
+      "match": "(^|_)room_",
+      "priority": 10
+    },
+    "yard": {
+      "base": "yard",
+      "match": "(^|_)yard_|^yard",
+      "priority": 10
+    },
+    "door": {
+      "base": "door",
+      "match": "(^|_)door_|^door",
+      "priority": 10
+    }
+  },
+  "constraints": [
+    {
+      "type": "roomCountRange",
+      "min": 1,
+      "reason": "至少需有 1 格为房/居室单元（不可全为庭院）。"
+    },
+    {
+      "type": "minAdjacentRoomPairs",
+      "value": 1,
+      "reason": "️ 规则违背：房单元处于对角线 [{roomSlotsArrow}]，未在上下或左右相连！两房孤立不可居。"
+    }
+  ],
+  "merges": [],
+  "fullRoomMerge": {
+    "mode": "scale",
+    "sourceSlot": "TL",
+    "scale": 2,
+    "label": "放大 2 倍的宏大屋",
+    "desc": "4屋触发原始营地规范：四个格子皆为屋单元时，不生成四个小屋，而是将西北(TL)单元放大两倍占据全部 4 格（16×16 宏尺寸）。",
+    "log": "️ 原始营地四屋合并规范生效：不生成四个独立小屋，而是将西北(TL)单元放大两倍（占据 16×16 宏尺寸）置于中心[0,0,0]"
+  },
+  "descs": {
+    "1": "1房3院：经典单居聚落，居室位于[{roomSlots}]。",
+    "2": "2房2院正交相连（[{roomSlotsArrow}]并排），符合上下左右连通规则。",
+    "3": "3房1院L型：三房相通合抱，环绕 [{yardSlots}] 功能院落。",
+    "4": "4房合营：四间居室紧密互联宿营大宅。"
+  },
+  "defaults": {
+    "slots": {
+      "TL": "house_0004_room_1_tent_fishnet",
+      "TR": "house_0004_yard_1_net_rack",
+      "BL": "house_0004_yard_1_woodrack",
+      "BR": "house_0004_yard_1_campfire"
+    },
+    "door": "house_0004_door_1_net"
+  },
+  "hints": {
+    "gridTitle": "四个角单元自由选配 (2×2 格网)",
+    "gridSubtitle": "每个 8×8 格",
+    "plotText": "16x16",
+    "plotName": "16×16",
+    "assembleLabel": "正在并行装配 16x16 复合聚落",
+    "icon": ""
+  }
+}

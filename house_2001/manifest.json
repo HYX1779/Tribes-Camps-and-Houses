@@ -1,0 +1,745 @@
+{
+  "meta": {
+    "category": "house_2001",
+    "name": "升级版古代农舍 Low Poly 组合模型套件 (house_2001)",
+    "gridSize": "16x16 (由四个 8x8 单元构成)",
+    "generatedAt": "2026-10-13T10:48:47.910Z",
+    "formats": [
+      "glb"
+    ]
+  },
+  "units": {
+    "house_2001_room_1_main": {
+      "id": "house_2001_room_1_main",
+      "nameZh": "堂屋正房",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3099,
+        "triangles": 1620,
+        "bounds": {
+          "min": [
+            -4.27,
+            0,
+            -4.27
+          ],
+          "max": [
+            4.27,
+            4.67,
+            4.3
+          ],
+          "size": [
+            8.54,
+            4.67,
+            8.57
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_1_main.glb"
+      }
+    },
+    "house_2001_room_1_wing": {
+      "id": "house_2001_room_1_wing",
+      "nameZh": "雅致厢房",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 2942,
+        "triangles": 1518,
+        "bounds": {
+          "min": [
+            -4.27,
+            0,
+            -4.27
+          ],
+          "max": [
+            4.27,
+            4.67,
+            4.3
+          ],
+          "size": [
+            8.54,
+            4.67,
+            8.57
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_1_wing.glb"
+      }
+    },
+    "house_2001_room_1_kitchen": {
+      "id": "house_2001_room_1_kitchen",
+      "nameZh": "御烟庖厨",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3614,
+        "triangles": 1928,
+        "bounds": {
+          "min": [
+            -4.27,
+            0,
+            -4.27
+          ],
+          "max": [
+            4.27,
+            4.83,
+            4.3
+          ],
+          "size": [
+            8.54,
+            4.83,
+            8.57
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_1_kitchen.glb"
+      }
+    },
+    "house_2001_room_1_storage": {
+      "id": "house_2001_room_1_storage",
+      "nameZh": "丰年常稔",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3387,
+        "triangles": 1784,
+        "bounds": {
+          "min": [
+            -4.27,
+            0,
+            -4.27
+          ],
+          "max": [
+            4.27,
+            4.67,
+            4.3
+          ],
+          "size": [
+            8.54,
+            4.67,
+            8.57
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_1_storage.glb"
+      }
+    },
+    "house_2001_room_1_workshop": {
+      "id": "house_2001_room_1_workshop",
+      "nameZh": "巧工茶堂",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3063,
+        "triangles": 1580,
+        "bounds": {
+          "min": [
+            -4.27,
+            0,
+            -4.27
+          ],
+          "max": [
+            4.27,
+            4.67,
+            4.55
+          ],
+          "size": [
+            8.54,
+            4.67,
+            8.82
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_1_workshop.glb"
+      }
+    },
+    "house_2001_room_2_loft": {
+      "id": "house_2001_room_2_loft",
+      "nameZh": "重檐望远阁",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 4731,
+        "triangles": 2436,
+        "bounds": {
+          "min": [
+            -4.1,
+            0,
+            -4.1
+          ],
+          "max": [
+            4.1,
+            6.92,
+            4.3
+          ],
+          "size": [
+            8.2,
+            6.92,
+            8.4
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_2_loft.glb"
+      }
+    },
+    "house_2001_room_2_granary": {
+      "id": "house_2001_room_2_granary",
+      "nameZh": "双层高仓",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 4807,
+        "triangles": 2476,
+        "bounds": {
+          "min": [
+            -4.1,
+            0,
+            -4.1
+          ],
+          "max": [
+            4.1,
+            6.92,
+            4.82
+          ],
+          "size": [
+            8.2,
+            6.92,
+            8.92
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_2_granary.glb"
+      }
+    },
+    "house_2001_room_2_study": {
+      "id": "house_2001_room_2_study",
+      "nameZh": "耕读望月楼",
+      "type": "room",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 4811,
+        "triangles": 2484,
+        "bounds": {
+          "min": [
+            -4.1,
+            0,
+            -4.1
+          ],
+          "max": [
+            4.1,
+            6.92,
+            4.3
+          ],
+          "size": [
+            8.2,
+            6.92,
+            8.4
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_room_2_study.glb"
+      }
+    },
+    "house_2001_yard_1_wild": {
+      "id": "house_2001_yard_1_wild",
+      "nameZh": "古藤野趣荒院",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3284,
+        "triangles": 1736,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            1.31,
+            4
+          ],
+          "size": [
+            8,
+            1.31,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_wild.glb"
+      }
+    },
+    "house_2001_yard_1_poultry": {
+      "id": "house_2001_yard_1_poultry",
+      "nameZh": "高脚禽舍",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 2576,
+        "triangles": 1460,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            2.98,
+            4
+          ],
+          "size": [
+            8,
+            2.98,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_poultry.glb"
+      }
+    },
+    "house_2001_yard_1_pigsty": {
+      "id": "house_2001_yard_1_pigsty",
+      "nameZh": "青石石圈",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1672,
+        "triangles": 908,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            2.23,
+            4
+          ],
+          "size": [
+            8,
+            2.23,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_pigsty.glb"
+      }
+    },
+    "house_2001_yard_1_cattleshed": {
+      "id": "house_2001_yard_1_cattleshed",
+      "nameZh": "穿斗排架牲圈",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 3361,
+        "triangles": 1872,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            3.12,
+            4
+          ],
+          "size": [
+            8,
+            3.12,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_cattleshed.glb"
+      }
+    },
+    "house_2001_yard_1_veggie": {
+      "id": "house_2001_yard_1_veggie",
+      "nameZh": "丰饶菜圃",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 7217,
+        "triangles": 3648,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            1.69,
+            4
+          ],
+          "size": [
+            8,
+            1.69,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_veggie.glb"
+      }
+    },
+    "house_2001_yard_1_herb": {
+      "id": "house_2001_yard_1_herb",
+      "nameZh": "百草药圃",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 4805,
+        "triangles": 2888,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            1.65,
+            4
+          ],
+          "size": [
+            8,
+            1.65,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_herb.glb"
+      }
+    },
+    "house_2001_yard_1_garden": {
+      "id": "house_2001_yard_1_garden",
+      "nameZh": "锦池庭园",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 4728,
+        "triangles": 2678,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            3.5,
+            4
+          ],
+          "size": [
+            8,
+            3.5,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_garden.glb"
+      }
+    },
+    "house_2001_yard_1_doghouse": {
+      "id": "house_2001_yard_1_doghouse",
+      "nameZh": "精筑犬舍",
+      "type": "yard",
+      "size": [
+        8,
+        8
+      ],
+      "stats": {
+        "vertices": 1116,
+        "triangles": 624,
+        "bounds": {
+          "min": [
+            -4,
+            0,
+            -4
+          ],
+          "max": [
+            4,
+            1.85,
+            4
+          ],
+          "size": [
+            8,
+            1.85,
+            8
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_yard_1_doghouse.glb"
+      }
+    },
+    "house_2001_door_1_carved": {
+      "id": "house_2001_door_1_carved",
+      "nameZh": "雕花木门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 352,
+        "triangles": 200,
+        "bounds": {
+          "min": [
+            -0.94,
+            0,
+            -0.06
+          ],
+          "max": [
+            0.94,
+            2,
+            0.1
+          ],
+          "size": [
+            1.88,
+            2,
+            0.16
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_carved.glb"
+      }
+    },
+    "house_2001_door_1_lattice": {
+      "id": "house_2001_door_1_lattice",
+      "nameZh": "花窗木门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 480,
+        "triangles": 240,
+        "bounds": {
+          "min": [
+            -0.94,
+            0,
+            -0.07
+          ],
+          "max": [
+            0.94,
+            2,
+            0.11
+          ],
+          "size": [
+            1.88,
+            2,
+            0.18
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_lattice.glb"
+      }
+    },
+    "house_2001_door_1_red": {
+      "id": "house_2001_door_1_red",
+      "nameZh": "红漆门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 832,
+        "triangles": 488,
+        "bounds": {
+          "min": [
+            -0.94,
+            0,
+            -0.08
+          ],
+          "max": [
+            0.94,
+            2,
+            0.11
+          ],
+          "size": [
+            1.88,
+            2,
+            0.19
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_red.glb"
+      }
+    },
+    "house_2001_door_1_riveted": {
+      "id": "house_2001_door_1_riveted",
+      "nameZh": "铆钉加固木门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 1064,
+        "triangles": 616,
+        "bounds": {
+          "min": [
+            -0.95,
+            0,
+            -0.09
+          ],
+          "max": [
+            0.95,
+            2,
+            0.12
+          ],
+          "size": [
+            1.9,
+            2,
+            0.22
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_riveted.glb"
+      }
+    },
+    "house_2001_door_1_handle": {
+      "id": "house_2001_door_1_handle",
+      "nameZh": "带门把木门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 432,
+        "triangles": 216,
+        "bounds": {
+          "min": [
+            -0.94,
+            0,
+            -0.08
+          ],
+          "max": [
+            0.94,
+            2,
+            0.15
+          ],
+          "size": [
+            1.88,
+            2,
+            0.23
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_handle.glb"
+      }
+    },
+    "house_2001_door_1_lantern": {
+      "id": "house_2001_door_1_lantern",
+      "nameZh": "带灯笼红漆门",
+      "type": "door",
+      "size": [
+        2.2,
+        2.2,
+        0.24
+      ],
+      "stats": {
+        "vertices": 496,
+        "triangles": 284,
+        "bounds": {
+          "min": [
+            -0.94,
+            0,
+            -0.08
+          ],
+          "max": [
+            0.94,
+            2.5,
+            0.93
+          ],
+          "size": [
+            1.88,
+            2.5,
+            1.01
+          ]
+        }
+      },
+      "files": {
+        "glb": "models/glb/house_2001_door_1_lantern.glb"
+      }
+    }
+  }
+}
